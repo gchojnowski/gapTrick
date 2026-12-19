@@ -224,7 +224,7 @@ def parse_args(expert=False):
                   help=SUPPRESS_HELP if not expert else "comma-separated a3m MSAs. First sequence is a target", default=None)
 
     expert_opts.add_option("--mmseqs_api_server", action="store", dest="mmseqs_api_server", type="string", metavar="HTTP", \
-                  help=SUPPRESS_HELP if not expert else "mmseqs2 API server address default (default: %default)", default="https://a3m.mmseqs.com")
+                  help=SUPPRESS_HELP if not expert else "mmseqs2 API server address default (default: %default)", default="https://api.colabfold.com")
 
     expert_opts.add_option("--plddtmin", action="store", dest="plddtmin", type="float", metavar="FLOAT", \
                   help=SUPPRESS_HELP if not expert else "Remove residues with lower plddtd from output [default %default]",
