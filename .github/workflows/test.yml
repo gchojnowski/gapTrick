@@ -11,16 +11,18 @@ jobs:
         os: [ 'ubuntu-latest' ]
 
     name: linux / python-${{ matrix.python-version }}
+    defaults:
+      run:
+        shell: bash -el {0}     # login shell so the conda env is active in every step
+
     
     steps:
     - uses: actions/checkout@v4
-    - uses: actions/setup-python@v3
+    - uses: conda-incubator/setup-miniconda@v3
       with:
+        miniforge-version: latest
         python-version: ${{ matrix.python-version }}
-    - name: Add conda to system path
-      run: |
-        # $CONDA is an environment variable pointing to the root of the miniconda directory
-        echo $CONDA/bin >> $GITHUB_PATH
+        channels: conda-forge,bioconda
     - name: Install dependencies
       run: |
         conda install -y -c conda-forge -c bioconda \
